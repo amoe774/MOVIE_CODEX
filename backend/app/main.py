@@ -1,6 +1,6 @@
-from fastapi import FastAPI,HTTPException,Depends
+from fastapi import FastAPI,Depends
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.orm import Session
+
 
 from app.database.models import User
 from app.database.connection import Base,engine,get_db
@@ -20,7 +20,7 @@ app = FastAPI(
     description="a sophisticated movie streaming app",
     version="v1.0.0"
 )
-#binding all metadata
+#binding all metadata to create a database
 Base.metadata.create_all(bind=engine)
 
 #react frontend configuration
@@ -34,10 +34,8 @@ app.add_middleware(
 
 #register movie routers
 app.include_router(movies.router)
-
 #register user routers
 app.include_router(users.router)
-
 #include authentication rputers
 app.include_router(auth.router)
 
