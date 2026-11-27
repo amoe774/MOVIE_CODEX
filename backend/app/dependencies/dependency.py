@@ -41,7 +41,7 @@ def require_admin(current_user: User = Depends(get_current_user)):
         
         raise HTTPException(
             status_code= 403,
-            detail= "Normal user not authorized!!"
+            detail= " Request denied!!! Reason => user not authorized"
         )
     return current_user
 

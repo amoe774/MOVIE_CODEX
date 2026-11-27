@@ -6,6 +6,7 @@ from app.database.models import User
 from app.database.connection import get_db
 from app.schemas.user import UpdateResponse,UserRegister,UserResponse
 from app.core.security import hash_password
+from app.dependencies.dependency import require_admin
 
 #creating a router to add CRUD operations
 router = APIRouter(
@@ -49,14 +50,14 @@ async def create_user(user: UserRegister, db: Session =Depends(get_db)):
 
 #getting all users in the system
 @router.get("/all", response_model=list[UserResponse])
-async def get_all_users(db: Session =Depends(get_db)):
+async def get_all_users(db: Session =Depends(get_db), admin: User = Depends(require_admin)):
     users = db.query(User).all()
 
     return users
 
 #searching user by id
 @router.get("/search_user{uder_id}", response_model=UserResponse)
-async def search_user(user_id: int, db: Session = Depends(get_db)):
+async def search_user(user_id: int, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
     user = db.query(User).filter(User.id == user_id).first()
 
     if user is None:
@@ -67,7 +68,7 @@ async def search_user(user_id: int, db: Session = Depends(get_db)):
 #updating user by id
 @router.patch("/update_user{user_id}", response_model=UpdateResponse)
 
-async def update_user(user_id:int, updated: UpdateResponse, db:Session= Depends(get_db)):
+async def update_user(user_id:int, updated: UpdateResponse, db:Session= Depends(get_db), admin: User =Depends(require_admin)):
 
     #queryign the database
     user = db.query(User).filter(User.id == user_id).first()
@@ -86,7 +87,7 @@ async def update_user(user_id:int, updated: UpdateResponse, db:Session= Depends(
      
 #deleting user by id
 @router.delete("/delete_user{user_id}")
-async def delete_user(user_id: int , db:Session =Depends(get_db)):
+async def delete_user(user_id: int , db:Session =Depends(get_db), admin: User = Depends(require_admin)):
     user = db.query(User).filter(User.id == user_id).first()
 
     if user is None:

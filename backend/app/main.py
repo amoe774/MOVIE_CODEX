@@ -61,6 +61,6 @@ async def my_profile(current_user: User = Depends(get_current_user)):
 async def admin_dashboard(admin: User = Depends(require_admin)):
 
     return{
-        "message " : "Welcome Back Admin",
+        "message " : "WELCOME ADMIN 🥷",
         "admin": admin.username
     }
