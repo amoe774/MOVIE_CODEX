@@ -45,3 +45,16 @@ def require_admin(current_user: User = Depends(get_current_user)):
         )
     return current_user
 
+
+#require roles function checker
+def required_roles(*roles):
+    def role_checker(current_user: User = Depends(get_current_user)):
+        if current_user.role not in roles:
+            raise HTTPException(
+                status_code= 403,
+                detail= "authorised permissions required to proceed!!"
+            )
+
+        return current_user
+    return role_checker
+

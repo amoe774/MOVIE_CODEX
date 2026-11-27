@@ -56,7 +56,7 @@ async def get_all_users(db: Session =Depends(get_db), admin: User = Depends(requ
     return users
 
 #searching user by id
-@router.get("/search_user{uder_id}", response_model=UserResponse)
+@router.get("/search_user{user_id}", response_model=UserResponse)
 async def search_user(user_id: int, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
     user = db.query(User).filter(User.id == user_id).first()
 
